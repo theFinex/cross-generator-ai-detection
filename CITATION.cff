@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite it as below."
+title: "Dual Compression Divergence: Detecting Synthetic Images via Physics-Generator Compressor Opposition"
+abstract: >-
+  DCD is a synthetic-image detector that places two opposing compressors in explicit
+  structural competition: a Physics Compressor (reconstructing from frozen depth, normal,
+  and illumination estimators) and a Generator Compressor (a VAE trained exclusively on
+  synthetic images). The detection score is the percentile-rank-normalized difference of
+  their reconstruction losses. The work documents 8 confirmed architectural upgrades and
+  8 disqualified candidates, and reports all empirical results honestly, including a
+  below-chance neural AUC of 0.278 on a controlled synthetic proxy attributed to
+  calibration distribution mismatch.
+type: software
+authors:
+  - family-names: Alaya
+    given-names: Mohamed
+    email: mohamed.alaya@isimg.tn
+    affiliation: "ISIMG, Tunisia"
+    orcid: "https://orcid.org/0009-0002-1668-1923"
+keywords:
+  - deepfake detection
+  - synthetic image detection
+  - image forensics
+  - reconstruction-based detection
+  - adversarial robustness
+  - computer vision
+license: MIT
+date-released: "2026-06-25"
+version: "2.0"

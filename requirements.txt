@@ -1,0 +1,11 @@
+# Core — CPU path, figures, PDF (no GPU needed)
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+reportlab>=4.0
+pillow>=10.0
+
+# Neural DCD reference implementation + baselines (optional; GPU recommended)
+# Install separately if you want to run src/algorithm.py:
+#   pip install torch
+torch>=2.0 ; extra == "neural"

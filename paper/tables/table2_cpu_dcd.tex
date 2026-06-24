@@ -1,0 +1,27 @@
+% Table 2: CPU DCD Results -- Synthetic Proxy
+% Caption takeaway: AUC=1.0 on controlled proxy is a sanity check, not a deployment claim.
+% The proxy generation explicitly encodes the statistical properties the features target.
+
+\begin{table}[t]
+\centering
+\caption{%
+  \textbf{CPU DCD ablation on synthetic proxy (n=200, seed=42, 100 real / 100 fake).}
+  AUC=1.000 for all feature sets reflects that the controlled proxy explicitly encodes the
+  statistical properties ($1/f^4$ spectrum, Poisson noise) that each feature targets.
+  This is an implementation sanity check, not a claim about real-world performance.
+  No trained parameters; total latency 5.31 ms/image on single-core CPU.
+}
+\label{tab:cpu}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccr}
+\toprule
+\textbf{Feature Set} & \textbf{AUC} & \textbf{95\% CI} & \textbf{Acc} & \textbf{F1} & \textbf{Latency (ms)} \\
+\midrule
+\textbf{CPU DCD Full (ours)} & \textbf{1.000} & [1.000, 1.000] & 1.000 & 1.000 & 5.31 $\pm$ 0.98 \\
+PSD Ratio only & 1.000 & [1.000, 1.000] & 1.000 & 1.000 & 0.84 $\pm$ 0.08 \\
+Noise Correlation only & 1.000 & [1.000, 1.000] & 1.000 & 1.000 & 2.34 $\pm$ 0.20 \\
+Noise Uniformity only & 1.000 & [1.000, 1.000] & 1.000 & 1.000 & 1.74 $\pm$ 0.14 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

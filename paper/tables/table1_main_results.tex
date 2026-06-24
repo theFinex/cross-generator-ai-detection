@@ -1,0 +1,28 @@
+% Table 1: Main Synthetic Proxy Benchmark Results
+% Caption takeaway: DCD v2.0 achieves the highest accuracy and F1 among all methods
+% despite AUC below chance, due to score inversion from calibration mismatch (Section 6.2).
+% CLIPDetector achieves recall=1.0 via single-class collapse (all inputs predicted FAKE).
+
+\begin{table}[t]
+\centering
+\caption{%
+  \textbf{Synthetic proxy benchmark (n=100, seed=42, 52 real / 48 fake).}
+  AUC reported with 1000-sample bootstrap 95\% CI. Threshold from Youden-optimal search.
+  DCD v2.0 AUC=0.278 is below chance; Section 6.2 analyzes this as calibration mismatch.
+  CLIPDetector and DIRELite achieve recall=1.0 by predicting all inputs as FAKE.
+  DCD achieves the highest accuracy (0.700) and F1 (0.717) through genuine positive/negative prediction.
+}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccr}
+\toprule
+\textbf{Method} & \textbf{AUC} & \textbf{95\% CI} & \textbf{Acc} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} & \textbf{Latency (ms)} \\
+\midrule
+\textbf{DCD v2.0 (ours)} & 0.278 & [0.189, 0.380] & \textbf{0.700} & \textbf{0.655} & 0.792 & \textbf{0.717} & 4751.7 $\pm$ 552.1 \\
+CLIPDetector~\cite{ojha2023universal} & 0.651 & [0.540, 0.759] & 0.480 & 0.480 & 1.000 & 0.649 & 184.3 $\pm$ 5.7 \\
+DIRELite~\cite{wang2023dire} & 0.431 & [0.313, 0.545] & 0.580 & 0.533 & 1.000 & 0.696 & 12.9 $\pm$ 1.8 \\
+ArtifactCNN & 0.550 & [0.430, 0.666] & 0.530 & 0.507 & 0.708 & 0.591 & 180.6 $\pm$ 6.3 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

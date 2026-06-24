@@ -1,0 +1,28 @@
+% Table 3: Computational Analysis
+% Caption takeaway: DCD design target (247ms GPU) is competitive;
+% bench figure (4751ms) reflects CPU-only execution without GPU optimization.
+
+\begin{table}[t]
+\centering
+\caption{%
+  \textbf{Computational analysis.}
+  DCD bench latency (4751 ms) reflects three ViT-scale models running on CPU without GPU optimization.
+  The design target (247 ms) assumes GPU deployment with warm-loaded models.
+  CPU DCD requires no GPU and no pretrained models.
+  \textsuperscript{*}Design estimate; not empirically measured.
+}
+\label{tab:latency}
+\begin{tabular}{lrrp{4.5cm}}
+\toprule
+\textbf{Method} & \textbf{Mean (ms)} & \textbf{Std (ms)} & \textbf{Notes} \\
+\midrule
+DCD v2.0 (bench, CPU) & 4751.7 & 552.1 & Three ViT-scale models on CPU, cold starts \\
+CLIPDetector & 184.3 & 5.7 & GPU-optimized single forward pass \\
+ArtifactCNN & 180.6 & 6.3 & ResNet-50 equivalent \\
+DIRELite & 12.9 & 1.8 & Lightweight DIRE variant \\
+CPU DCD & 5.3 & 1.0 & No GPU, no trained parameters \\
+\midrule
+DCD v2.0 (design, GPU)\textsuperscript{*} & $\sim$247 & — & MiDaS 28ms + Omnidata 32ms + DPT 18ms + PBAD 10ms + GC 40ms + crops 60ms + UP overheads 38ms + calib 5ms \\
+\bottomrule
+\end{tabular}
+\end{table}

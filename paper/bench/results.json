@@ -1,0 +1,97 @@
+{
+  "method": "DCD_v2",
+  "test_set": "synthetic_proxy_seed42_n100",
+  "n_test": 100,
+  "auc": 0.278446,
+  "auc_ci_lower": 0.189071,
+  "auc_ci_upper": 0.379634,
+  "accuracy": 0.7,
+  "precision": 0.655172,
+  "recall": 0.791667,
+  "f1": 0.716981,
+  "latency_mean_ms": 4751.7258,
+  "latency_std_ms": 552.0704,
+  "baselines": {
+    "CLIPDetector": {
+      "auc": 0.651042,
+      "auc_ci_lower": 0.540061,
+      "auc_ci_upper": 0.758808,
+      "accuracy": 0.48,
+      "precision": 0.48,
+      "recall": 1.0,
+      "f1": 0.648649,
+      "latency_mean_ms": 184.2861,
+      "latency_std_ms": 5.7037
+    },
+    "DIRELite": {
+      "auc": 0.430689,
+      "auc_ci_lower": 0.312709,
+      "auc_ci_upper": 0.544886,
+      "accuracy": 0.58,
+      "precision": 0.533333,
+      "recall": 1.0,
+      "f1": 0.695652,
+      "latency_mean_ms": 12.9241,
+      "latency_std_ms": 1.7747
+    },
+    "ArtifactCNN": {
+      "auc": 0.55008,
+      "auc_ci_lower": 0.429765,
+      "auc_ci_upper": 0.66642,
+      "accuracy": 0.53,
+      "precision": 0.507463,
+      "recall": 0.708333,
+      "f1": 0.591304,
+      "latency_mean_ms": 180.617,
+      "latency_std_ms": 6.2589
+    }
+  },
+  "CPU_DCD_v2": {
+    "test_set": "synthetic_proxy_seed42_n200",
+    "n_test": 200,
+    "auc": 1.0,
+    "auc_ci_lower": 1.0,
+    "auc_ci_upper": 1.0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "latency_mean_ms": 5.3148,
+    "latency_std_ms": 0.9841,
+    "ablation_components": {
+      "PSD_Ratio_only": {
+        "auc": 1.0,
+        "auc_ci_lower": 1.0,
+        "auc_ci_upper": 1.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "latency_mean_ms": 0.8406,
+        "latency_std_ms": 0.0822
+      },
+      "NoiseCorr_only": {
+        "auc": 1.0,
+        "auc_ci_lower": 1.0,
+        "auc_ci_upper": 1.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "latency_mean_ms": 2.3373,
+        "latency_std_ms": 0.1957
+      },
+      "NoiseUnif_only": {
+        "auc": 1.0,
+        "auc_ci_lower": 1.0,
+        "auc_ci_upper": 1.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "latency_mean_ms": 1.7374,
+        "latency_std_ms": 0.1372
+      }
+    }
+  }
+}

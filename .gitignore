@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Working / transient
+*_new.pdf
+*.tmp
+*.log
+scratchpad/
+
+# Large data / model weights (regenerate via scripts)
+*.pt
+*.pth
+*.ckpt
+data/*.npy
+data/*.npz
