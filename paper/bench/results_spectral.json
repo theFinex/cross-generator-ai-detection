@@ -1,0 +1,10 @@
+{
+  "n": 2000,
+  "n_bins": 128,
+  "feature": "azimuthal log-PSD",
+  "logistic_cv_auc": 0.6928,
+  "hgb_cv_auc": 0.6788,
+  "best_model": "logistic",
+  "best_cv_auc": 0.6928,
+  "accuracy_at_0.5": 0.6385
+}

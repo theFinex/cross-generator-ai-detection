@@ -94,15 +94,14 @@ def _youden_threshold(scores: np.ndarray, labels: np.ndarray) -> float:
 
 def build_result(name, scores, labels, latencies):
     """
-    scores : score_real — higher = more likely REAL.
+    scores : score_real — higher = more likely REAL (label 1).
 
-    compute_auc(scores, labels) gives 1 - AUC_standard (descending-rank bug).
-    We pass -scores to get AUC_standard directly.
+    compute_auc is now correct (ascending ranks), so pass scores directly.
     Threshold-based metrics use the original scores + correct Youden search.
     """
-    # AUC — negate so higher = fake → compute_auc returns standard AUC
-    auc = compute_auc(-scores, labels)
-    ci = bootstrap_ci(-scores, labels, n_bootstrap=N_BOOTSTRAP, seed=SEED)
+    # AUC — compute_auc(scores, labels) with higher=real gives standard AUC
+    auc = compute_auc(scores, labels)
+    ci = bootstrap_ci(scores, labels, n_bootstrap=N_BOOTSTRAP, seed=SEED)
 
     # Threshold-based metrics — original scores, higher = real
     threshold = _youden_threshold(scores, labels)

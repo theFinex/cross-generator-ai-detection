@@ -1,0 +1,77 @@
+{
+  "seen": [
+    "fake__FLUX.1-dev",
+    "fake__FLUX.1-schnell",
+    "fake__SD3-medium"
+  ],
+  "n_unseen": 10,
+  "baseline_resnet18": {
+    "mean_unseen": 0.715,
+    "worst": 0.316
+  },
+  "methods": {
+    "DISC (Ojha-style)": {
+      "mean_unseen_auc": 0.9166,
+      "worst_auc": 0.7165,
+      "in_distribution": {
+        "FLUX.1-dev": 0.9998,
+        "FLUX.1-schnell": 0.997,
+        "SD3-medium": 0.9967
+      },
+      "per_generator": {
+        "dalle2": 0.7165,
+        "dalle3": 0.9996,
+        "firefly": 0.9267,
+        "glide": 0.937,
+        "imagen3": 0.9759,
+        "midjourney-v5": 0.9678,
+        "stable-diffusion-1-3": 0.9642,
+        "stable-diffusion-1-4": 0.9647,
+        "stable-diffusion-2": 0.769,
+        "stable-diffusion-xl": 0.9449
+      }
+    },
+    "OC (one-class)": {
+      "mean_unseen_auc": 0.5178,
+      "worst_auc": 0.444,
+      "in_distribution": {
+        "FLUX.1-dev": 0.5709,
+        "FLUX.1-schnell": 0.6237,
+        "SD3-medium": 0.5348
+      },
+      "per_generator": {
+        "dalle2": 0.5321,
+        "dalle3": 0.4811,
+        "firefly": 0.444,
+        "glide": 0.7004,
+        "imagen3": 0.5196,
+        "midjourney-v5": 0.5041,
+        "stable-diffusion-1-3": 0.5312,
+        "stable-diffusion-1-4": 0.5252,
+        "stable-diffusion-2": 0.4853,
+        "stable-diffusion-xl": 0.4546
+      }
+    },
+    "HYBRID": {
+      "mean_unseen_auc": 0.5254,
+      "worst_auc": 0.4471,
+      "in_distribution": {
+        "FLUX.1-dev": 0.5707,
+        "FLUX.1-schnell": 0.6237,
+        "SD3-medium": 0.5346
+      },
+      "per_generator": {
+        "dalle2": 0.537,
+        "dalle3": 0.5035,
+        "firefly": 0.4471,
+        "glide": 0.7013,
+        "imagen3": 0.5168,
+        "midjourney-v5": 0.512,
+        "stable-diffusion-1-3": 0.5406,
+        "stable-diffusion-1-4": 0.5336,
+        "stable-diffusion-2": 0.4958,
+        "stable-diffusion-xl": 0.4664
+      }
+    }
+  }
+}

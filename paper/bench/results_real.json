@@ -1,0 +1,51 @@
+{
+  "dataset": "jamiewithofs_deepfake_and_real_images",
+  "n_total": 2000,
+  "n_real": 1000,
+  "n_fake": 1000,
+  "crop": 256,
+  "latency_ms_per_image": 49.273,
+  "full_detector": {
+    "auc": 0.5689,
+    "auc_ci95": [
+      0.5436,
+      0.5954
+    ],
+    "accuracy": 0.5095,
+    "precision": 0.5055,
+    "recall": 0.88,
+    "f1": 0.6421
+  },
+  "per_feature": {
+    "psd_ratio_feature": {
+      "auc": 0.5987,
+      "directional_auc": 0.5987,
+      "higher_in": "real"
+    },
+    "noise_signal_corr": {
+      "auc": 0.4797,
+      "directional_auc": 0.5203,
+      "higher_in": "fake"
+    },
+    "noise_uniformity": {
+      "auc": 0.0445,
+      "directional_auc": 0.9555,
+      "higher_in": "fake"
+    },
+    "mid_freq_ratio": {
+      "auc": 0.409,
+      "directional_auc": 0.591,
+      "higher_in": "fake"
+    },
+    "physics_regularity": {
+      "auc": 0.5306,
+      "directional_auc": 0.5306,
+      "higher_in": "real"
+    },
+    "generator_regularity": {
+      "auc": 0.4083,
+      "directional_auc": 0.5917,
+      "higher_in": "fake"
+    }
+  }
+}

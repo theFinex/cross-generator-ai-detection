@@ -1,0 +1,67 @@
+{
+  "seen": [
+    "FLUX.1-dev",
+    "FLUX.1-schnell",
+    "SD3-medium"
+  ],
+  "unseen": [
+    "dalle2",
+    "dalle3",
+    "firefly",
+    "glide",
+    "imagen3",
+    "midjourney-v5",
+    "stable-diffusion-1-3",
+    "stable-diffusion-1-4",
+    "stable-diffusion-2",
+    "stable-diffusion-xl"
+  ],
+  "in_distribution": {
+    "auc": 0.9322,
+    "acc": 0.8875
+  },
+  "cross_generator": {
+    "dalle2": {
+      "auc": 0.6889,
+      "acc": 0.625
+    },
+    "dalle3": {
+      "auc": 0.9171,
+      "acc": 0.8643
+    },
+    "firefly": {
+      "auc": 0.7149,
+      "acc": 0.6536
+    },
+    "glide": {
+      "auc": 0.7915,
+      "acc": 0.7321
+    },
+    "imagen3": {
+      "auc": 0.8127,
+      "acc": 0.7964
+    },
+    "midjourney-v5": {
+      "auc": 0.8143,
+      "acc": 0.7607
+    },
+    "stable-diffusion-1-3": {
+      "auc": 0.7544,
+      "acc": 0.7143
+    },
+    "stable-diffusion-1-4": {
+      "auc": 0.7258,
+      "acc": 0.6821
+    },
+    "stable-diffusion-2": {
+      "auc": 0.3163,
+      "acc": 0.3286
+    },
+    "stable-diffusion-xl": {
+      "auc": 0.6101,
+      "acc": 0.5821
+    }
+  },
+  "mean_unseen_auc": 0.7146,
+  "gap": 0.2176
+}

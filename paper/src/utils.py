@@ -34,19 +34,18 @@ def compute_auc(scores: np.ndarray, labels: np.ndarray) -> float:
     scores = np.asarray(scores, dtype=np.float64)
     labels = np.asarray(labels, dtype=np.int32)
 
-    # Sort by descending score
-    order = np.argsort(-scores)
-    labels_sorted = labels[order]
-
     n_pos = int(labels.sum())
     n_neg = len(labels) - n_pos
     if n_pos == 0 or n_neg == 0:
         return float("nan")
 
-    # Trapezoidal AUC via rank-sum (Wilcoxon statistic)
-    # AUC = (sum of ranks of positives - n_pos*(n_pos+1)/2) / (n_pos * n_neg)
-    ranks = np.arange(1, len(labels) + 1, dtype=np.float64)
-    pos_rank_sum = float(ranks[labels_sorted == 1].sum())
+    # Mann-Whitney U / Wilcoxon AUC with proper ASCENDING ranks and tie averaging.
+    # Higher score => more likely positive (label 1).  AUC of a perfect detector = 1.0.
+    # (Earlier version used descending ranks, which returned 1 - AUC and was the
+    #  source of the inverted numbers; tie averaging removes the heavy-tie artifact.)
+    from scipy.stats import rankdata
+    ranks = rankdata(scores)                       # ascending, ties -> average rank
+    pos_rank_sum = float(ranks[labels == 1].sum())
     auc = (pos_rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
     return float(auc)
 

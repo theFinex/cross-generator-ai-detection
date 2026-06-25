@@ -1,8 +1,8 @@
 {
-  "title": "Dual Compression Divergence: Detecting Synthetic Images via Physics-Generator Compressor Opposition",
+  "title": "What Transfers and What Collapses: A Cross-Generator Study of AI-Generated Image Detection with Corrected Evaluation",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>DCD is a synthetic-image / deepfake detector built on one structural claim: a real photograph is efficiently explained by its physical scene (depth, surface normals, illumination), while a generated image is efficiently explained by the latent manifold of its generator. DCD places two opposing compressors in explicit competition &mdash; a Physics Compressor reconstructing from frozen depth/normal/illumination estimators, and a Generator Compressor (a VAE trained on synthetic images only, zero real images) &mdash; and uses the signed, percentile-rank-normalized difference of their reconstruction losses as the detection signal.</p><p>The work documents 8 confirmed architectural upgrades (gate-entropy adversarial shield, KL reinstatement, cross-map geometry consistency, ISP sensor-noise channel, Mahalanobis OOD gate, JPEG-quality-conditioned routing, dual-branch drift monitoring) and 8 disqualified candidates with specific failure reasons.</p><p><strong>Honest evaluation status:</strong> all results are from a controlled synthetic proxy, not standard benchmarks. The neural DCD achieves AUC = 0.278 (below chance), reported transparently and attributed to a calibration distribution mismatch; a training-free classical CPU proxy achieves AUC = 1.000 on the same controlled proxy at 5.31 ms/image as an implementation sanity check. The contribution is the dual-compressor architecture and its adversarial properties, not benchmark performance. Standard-benchmark evaluation (FaceForensics++, DFDC, GenImage) is identified as the critical next step.</p>",
+  "description": "<p>A rigorous real-data study of cross-generator generalization in AI-generated image detection. On a 14-generator benchmark (Stable Diffusion 1.3/1.4/2/XL, SD3, FLUX.1, DALL-E 2/3, Midjourney v5, Imagen 3, GLIDE, Firefly) under a leak-free leave-generators-out protocol with corrected metrics, we show: in-distribution accuracy does not predict cross-generator accuracy (a 2-D spectral detector scores 0.918 in-distribution but 0.523 on unseen generators); a trained CNN produces below-chance AUC (0.316) on an unseen generator; only frozen foundation features generalize (0.917); and a one-class real-manifold model structurally cannot sign-invert, guaranteeing a no-collapse floor. We also document an AUC-orientation bug that returns 1-AUC. We release the benchmark, corrected evaluation, and five baselines. We do not claim a new state-of-the-art detector.</p>",
   "creators": [
     {
       "name": "Alaya, Mohamed",
@@ -11,16 +11,16 @@
     }
   ],
   "keywords": [
+    "AI-generated image detection",
+    "cross-generator generalization",
     "deepfake detection",
-    "synthetic image detection",
     "image forensics",
-    "reconstruction-based detection",
-    "adversarial robustness",
-    "computer vision",
-    "AI-generated image detection"
+    "CLIP features",
+    "benchmark",
+    "evaluation methodology"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "notes": "Code is released under the MIT License; paper text and figures under CC-BY-4.0. Proxy-only evaluation; results reported honestly including below-chance neural AUC."
+  "notes": "Code is released under the MIT License; paper text and figures under CC-BY-4.0. Empirical study on real data; we do not claim a new state-of-the-art detector."
 }

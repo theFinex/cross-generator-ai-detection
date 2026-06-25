@@ -1,0 +1,16 @@
+{
+  "n": 2000,
+  "cv_logistic_auc": 0.363,
+  "single_feature_directional_auc": {
+    "psd_ratio_feature": 0.5987,
+    "noise_signal_corr": 0.5203,
+    "noise_uniformity": 0.9555,
+    "mid_freq_ratio": 0.591
+  },
+  "learned_weights": {
+    "psd_ratio_feature": -0.6032,
+    "noise_signal_corr": 0.2782,
+    "noise_uniformity": 0.4373,
+    "mid_freq_ratio": -0.1461
+  }
+}

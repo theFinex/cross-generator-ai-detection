@@ -22,3 +22,8 @@ scratchpad/
 *.ckpt
 data/*.npy
 data/*.npz
+
+# feature/model caches (regenerable)
+*.npz
+*.pt
+DCD_paper_new.pdf

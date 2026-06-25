@@ -1,0 +1,32 @@
+{
+  "dataset": "JamieWithofs/Deepfake-and-real-images",
+  "protocol": "train on official train split, eval on official test split",
+  "n_train": 10000,
+  "n_test": 3000,
+  "results": [
+    {
+      "method": "DCD-4 features (logistic)",
+      "auc": 0.5342,
+      "accuracy": 0.519,
+      "f1": 0.5941
+    },
+    {
+      "method": "Radial log-PSD (logistic)",
+      "auc": 0.5668,
+      "accuracy": 0.5523,
+      "f1": 0.4991
+    },
+    {
+      "method": "2D reduced spectrum (HGB)",
+      "auc": 0.5682,
+      "accuracy": 0.537,
+      "f1": 0.5904
+    },
+    {
+      "method": "ResNet18 fine-tuned (deep)",
+      "auc": 0.9601,
+      "accuracy": 0.8937,
+      "f1": 0.8921
+    }
+  ]
+}

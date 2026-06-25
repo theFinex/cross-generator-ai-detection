@@ -1,15 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software or paper, please cite it as below."
-title: "Dual Compression Divergence: Detecting Synthetic Images via Physics-Generator Compressor Opposition"
+title: "What Transfers and What Collapses: A Cross-Generator Study of AI-Generated Image Detection with Corrected Evaluation"
 abstract: >-
-  DCD is a synthetic-image detector that places two opposing compressors in explicit
-  structural competition: a Physics Compressor (reconstructing from frozen depth, normal,
-  and illumination estimators) and a Generator Compressor (a VAE trained exclusively on
-  synthetic images). The detection score is the percentile-rank-normalized difference of
-  their reconstruction losses. The work documents 8 confirmed architectural upgrades and
-  8 disqualified candidates, and reports all empirical results honestly, including a
-  below-chance neural AUC of 0.278 on a controlled synthetic proxy attributed to
-  calibration distribution mismatch.
+  A rigorous real-data study of cross-generator generalization in AI-generated image
+  detection. On a 14-generator benchmark under a leak-free leave-generators-out protocol
+  with corrected metrics, we show that in-distribution accuracy does not predict
+  cross-generator accuracy (a spectral detector scores 0.918 in-distribution but 0.523 on
+  unseen generators), that a trained CNN produces below-chance AUC on an unseen generator,
+  that only frozen foundation features generalize (0.917), and that a one-class real-manifold
+  model structurally cannot sign-invert and so guarantees a no-collapse floor. We also
+  document an AUC-orientation bug that returns 1-AUC. We release the benchmark, corrected
+  evaluation, and five baselines; we do not claim a new state-of-the-art detector.
 type: software
 authors:
   - family-names: Alaya

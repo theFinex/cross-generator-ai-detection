@@ -1,0 +1,26 @@
+{
+  "clean": {
+    "auc": 0.9601,
+    "accuracy": 0.8937
+  },
+  "jpeg_q70": {
+    "auc": 0.9599,
+    "accuracy": 0.8933
+  },
+  "jpeg_q40": {
+    "auc": 0.9548,
+    "accuracy": 0.8827
+  },
+  "jpeg_q25": {
+    "auc": 0.9452,
+    "accuracy": 0.862
+  },
+  "resize_0.5x": {
+    "auc": 0.9131,
+    "accuracy": 0.784
+  },
+  "blur_1.0": {
+    "auc": 0.8924,
+    "accuracy": 0.7407
+  }
+}
