@@ -1,0 +1,11 @@
+{
+  "clip_probe": {
+    "fpr_held_out_RAISE_reals": 0.05,
+    "fpr_second_source_ImageNet": 0.4875
+  },
+  "one_class": {
+    "fpr_held_out_RAISE_reals": 1.0,
+    "fpr_second_source_ImageNet": 1.0
+  },
+  "n_second_source": 400
+}

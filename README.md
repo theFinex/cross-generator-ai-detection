@@ -41,7 +41,12 @@ the CNN to 0.876 and the CLIP probe to 0.960 while hand-crafted detectors stay �
 of training generators is the lever; (b) the CNN's 3-seen result is high-variance (**0.749 ± 0.018**
 over 5 seeds); (c) a **cross-architecture** probe (diffusion-trained, tested on the ProGAN GAN)
 shows every detector does *better* on the older GAN than on unseen diffusion (one-class 0.966,
-with a content-domain caveat). Scripts: `bench/loo_eval.py`, `bench/crossarch_eval.py`,
+content-domain caveat); (d) a 6th family, a **VAE-reconstruction** detector, is at chance on modern
+generators (0.504); (e) **two negative results** — four natural extensions (DINOv2 ensemble,
+generator-direction removal, one-class fusion, reconstruction fusion) all **fail to beat the
+frozen-CLIP probe**; (f) **real-source sensitivity** — the CLIP probe's false-positive rate jumps
+from 5% to **49%** on a second real source. Scripts: `bench/loo_eval.py`, `bench/crossarch_eval.py`,
+`bench/novel_method.py`, `bench/novel_v2.py`, `bench/recon_baseline.py`, `bench/second_real.py`,
 `bench/eval_with_ci.py`.
 
 We do **not** claim a new state-of-the-art detector. This is the measurement any such claim
