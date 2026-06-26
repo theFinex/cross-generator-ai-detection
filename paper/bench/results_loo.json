@@ -1,0 +1,131 @@
+{
+  "protocol": "leave-one-generator-out over 14 generators; balanced class weights; CI bootstrap over 14 held-out AUCs",
+  "methods": {
+    "DCD-4 physics": {
+      "mean": 0.6366,
+      "ci": [
+        0.5865,
+        0.6891
+      ],
+      "worst": 0.5129,
+      "per_generator": {
+        "FLUX.1-dev": 0.5129,
+        "FLUX.1-schnell": 0.5376,
+        "SD3-medium": 0.5717,
+        "dalle2": 0.5957,
+        "dalle3": 0.7253,
+        "firefly": 0.5679,
+        "glide": 0.5669,
+        "imagen3": 0.585,
+        "midjourney-v5": 0.6358,
+        "stable-diffusion-1-3": 0.7772,
+        "stable-diffusion-1-4": 0.759,
+        "stable-diffusion-2": 0.8137,
+        "stable-diffusion-xl": 0.6269
+      }
+    },
+    "2-D spectrum": {
+      "mean": 0.6009,
+      "ci": [
+        0.5799,
+        0.6244
+      ],
+      "worst": 0.5349,
+      "per_generator": {
+        "FLUX.1-dev": 0.6414,
+        "FLUX.1-schnell": 0.6888,
+        "SD3-medium": 0.5533,
+        "dalle2": 0.5671,
+        "dalle3": 0.5891,
+        "firefly": 0.5349,
+        "glide": 0.5992,
+        "imagen3": 0.5614,
+        "midjourney-v5": 0.5839,
+        "stable-diffusion-1-3": 0.6249,
+        "stable-diffusion-1-4": 0.6282,
+        "stable-diffusion-2": 0.6211,
+        "stable-diffusion-xl": 0.6189
+      }
+    },
+    "ResNet18": {
+      "mean": 0.8759,
+      "ci": [
+        0.8505,
+        0.9033
+      ],
+      "worst": 0.8013,
+      "per_generator": {
+        "FLUX.1-dev": 0.9038,
+        "FLUX.1-schnell": 0.8322,
+        "SD3-medium": 0.9111,
+        "dalle2": 0.8013,
+        "dalle3": 0.9796,
+        "firefly": 0.8206,
+        "glide": 0.8599,
+        "imagen3": 0.8305,
+        "midjourney-v5": 0.8781,
+        "stable-diffusion-1-3": 0.9312,
+        "stable-diffusion-1-4": 0.8729,
+        "stable-diffusion-2": 0.8342,
+        "stable-diffusion-xl": 0.9314
+      }
+    },
+    "Frozen-CLIP probe": {
+      "mean": 0.9596,
+      "ci": [
+        0.9364,
+        0.9767
+      ],
+      "worst": 0.8434,
+      "per_generator": {
+        "FLUX.1-dev": 0.9728,
+        "FLUX.1-schnell": 0.9643,
+        "SD3-medium": 0.9866,
+        "dalle2": 0.8434,
+        "dalle3": 0.9931,
+        "firefly": 0.9521,
+        "glide": 0.9841,
+        "imagen3": 0.92,
+        "midjourney-v5": 0.9545,
+        "stable-diffusion-1-3": 0.9819,
+        "stable-diffusion-1-4": 0.9799,
+        "stable-diffusion-2": 0.9598,
+        "stable-diffusion-xl": 0.9817
+      }
+    },
+    "One-class CLIP": {
+      "mean": 0.704,
+      "ci": [
+        0.6721,
+        0.7387
+      ],
+      "worst": 0.6112,
+      "per_generator": {
+        "FLUX.1-dev": 0.6941,
+        "FLUX.1-schnell": 0.6826,
+        "SD3-medium": 0.7584,
+        "dalle2": 0.6437,
+        "dalle3": 0.8629,
+        "firefly": 0.6112,
+        "glide": 0.698,
+        "imagen3": 0.6303,
+        "midjourney-v5": 0.7016,
+        "stable-diffusion-1-3": 0.6908,
+        "stable-diffusion-1-4": 0.6928,
+        "stable-diffusion-2": 0.7302,
+        "stable-diffusion-xl": 0.7554
+      }
+    }
+  },
+  "resnet_multiseed_3seen": {
+    "seed_means": [
+      0.7742,
+      0.7611,
+      0.7512,
+      0.7241,
+      0.7346
+    ],
+    "mean": 0.7491,
+    "std": 0.018
+  }
+}

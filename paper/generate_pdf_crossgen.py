@@ -96,6 +96,8 @@ def build():
                 Paragraph("Figure 1. In-distribution vs. mean unseen-generator AUC (error bars: 95% bootstrap CI). The 2-D spectrum detector falls from 0.795 to 0.523 — its CI includes chance; the CNN falls from 0.949 to 0.790; only the frozen-CLIP probe holds (0.917).", sCap)]
             if tbl_count == 2: story += [Spacer(1,6), fig_flow("fig_cg2_pergen.png"),
                 Paragraph("Figure 2. Per-generator unseen AUC. The CNN (red) reaches chance on Stable Diffusion 2; the frozen-CLIP probe (green) generalizes; the one-class model (purple) is weaker on average but never collapses below 0.61.", sCap)]
+            if tbl_count == 3: story += [Spacer(1,6), fig_flow("fig_cg3_diversity.png"),
+                Paragraph("Figure 3. Cross-generator accuracy vs. training-generator diversity. With 13 seen generators (leave-one-out) the trainable detectors recover sharply (ResNet18 0.75→0.88, CLIP 0.92→0.96) while the hand-crafted detectors stay weak and the one-class model is unchanged.", sCap)]
             continue
         if not ln.strip():
             i += 1; continue

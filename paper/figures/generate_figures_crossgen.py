@@ -55,3 +55,23 @@ ax2.set_title("Per-generator generalization: only frozen features hold; one-clas
 ax2.legend(fontsize=8.5, loc="lower right"); ax2.grid(alpha=0.25)
 fig2.tight_layout(); fig2.savefig(_FIG / "fig_cg2_pergen.png", dpi=300, facecolor="white")
 print("saved fig_cg2_pergen.png")
+
+# ---- Figure 3: training-generator diversity (3-seen vs LOO) ----
+LOO = json.load(open(_FIG.parent / "bench" / "results_loo.json"))["methods"]
+order3 = ["DCD-4 physics", "2-D spectrum", "ResNet18", "One-class CLIP", "Frozen-CLIP probe"]
+lbl3 = ["DCD-4\nphysics", "2-D\nspectrum", "ResNet18", "One-class\nCLIP", "Frozen-CLIP\nprobe"]
+three = [M[k]["mean_unseen"] for k in order3]
+loo = [LOO[k]["mean"] for k in order3]
+fig3 = Figure(figsize=(8, 4.2)); ax3 = fig3.add_subplot(111)
+x = np.arange(len(order3)); w = 0.38
+ax3.bar(x - w/2, three, w, label="3 seen generators (hard)", color="#FFCC80", edgecolor="#E65100")
+ax3.bar(x + w/2, loo, w, label="13 seen / leave-one-out", color="#A5D6A7", edgecolor="#2E7D32")
+ax3.axhline(0.5, color=GREY, lw=1, ls="--"); ax3.text(len(order3)-0.5, 0.515, "chance", fontsize=8, color=GREY, ha="right")
+for i, (a, b) in enumerate(zip(three, loo)):
+    ax3.text(i - w/2, a + 0.012, f"{a:.2f}", ha="center", fontsize=8)
+    ax3.text(i + w/2, b + 0.012, f"{b:.2f}", ha="center", fontsize=8)
+ax3.set_xticks(x); ax3.set_xticklabels(lbl3, fontsize=9); ax3.set_ylabel("Mean unseen AUC", fontsize=10); ax3.set_ylim(0, 1.05)
+ax3.set_title("Cross-generator accuracy is governed by training-generator diversity", fontsize=10, fontweight="bold")
+ax3.legend(fontsize=8.5, loc="upper left")
+fig3.tight_layout(); fig3.savefig(_FIG / "fig_cg3_diversity.png", dpi=300, facecolor="white")
+print("saved fig_cg3_diversity.png")

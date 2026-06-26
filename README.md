@@ -36,6 +36,14 @@ frozen foundation features generalize (0.917); (4) a one-class real-manifold mod
 sign-invert and so guarantees a floor (worst 0.611). We also document an AUC-orientation bug
 that returns 1−AUC and silently inverts results.
 
+**Additional experiments:** (a) **leave-one-out** over all 14 generators (train on 13) recovers
+the CNN to 0.876 and the CLIP probe to 0.960 while hand-crafted detectors stay ≤0.64 — diversity
+of training generators is the lever; (b) the CNN's 3-seen result is high-variance (**0.749 ± 0.018**
+over 5 seeds); (c) a **cross-architecture** probe (diffusion-trained, tested on the ProGAN GAN)
+shows every detector does *better* on the older GAN than on unseen diffusion (one-class 0.966,
+with a content-domain caveat). Scripts: `bench/loo_eval.py`, `bench/crossarch_eval.py`,
+`bench/eval_with_ci.py`.
+
 We do **not** claim a new state-of-the-art detector. This is the measurement any such claim
 must survive. See [paper/REAL_DATA_FINDINGS.md](paper/REAL_DATA_FINDINGS.md) for the full audit
 trail, including what was wrong with the original DCD paper.

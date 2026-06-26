@@ -1,0 +1,47 @@
+{
+  "test": "train on diffusion (FLUX/SD3); test on ProGAN (GAN) vs synthbuster reals",
+  "n_real": 80,
+  "n_progan": 400,
+  "methods": {
+    "DCD-4 physics": {
+      "progan_auc": 0.6426,
+      "progan_ci": [
+        0.5601,
+        0.7267
+      ],
+      "diffusion_unseen_mean": 0.4974
+    },
+    "2-D spectrum": {
+      "progan_auc": 0.6175,
+      "progan_ci": [
+        0.552,
+        0.6789
+      ],
+      "diffusion_unseen_mean": 0.523
+    },
+    "Frozen-CLIP probe": {
+      "progan_auc": 0.8922,
+      "progan_ci": [
+        0.8526,
+        0.9276
+      ],
+      "diffusion_unseen_mean": 0.9166
+    },
+    "One-class CLIP": {
+      "progan_auc": 0.9655,
+      "progan_ci": [
+        0.935,
+        0.9895
+      ],
+      "diffusion_unseen_mean": 0.7017
+    },
+    "ResNet18": {
+      "progan_auc": 0.8481,
+      "progan_ci": [
+        0.7937,
+        0.8996
+      ],
+      "diffusion_unseen_mean": 0.7831
+    }
+  }
+}
