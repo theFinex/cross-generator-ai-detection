@@ -18,20 +18,23 @@ The honest result, measured on a 14-generator benchmark (Stable Diffusion 1.3/1.
 FLUX.1-dev/schnell, DALL·E 2/3, Midjourney v5, Imagen 3, GLIDE, Firefly) under a leak-free
 leave-generators-out protocol:
 
-| Detector | In-distribution AUC | Mean unseen AUC | Worst generator |
+Single shared leave-generators-out split (seed 42), AUC via sklearn, 95% CI from 1000 bootstrap resamples:
+
+| Detector | In-distribution AUC | Mean unseen [95% CI] | Worst generator |
 |---|---|---|---|
-| DCD-4 hand-crafted physics | 0.556 | 0.497 | 0.258 |
-| 2-D spectrum | **0.918** | **0.523** (chance) | 0.462 |
-| ResNet18 (trained CNN) | 0.932 | 0.715 | **0.316** (below chance) |
-| One-class CLIP (real-manifold) | — | 0.704 | **0.611** (no collapse) |
-| Frozen-CLIP probe (Ojha 2023) | 0.998 | **0.917** | 0.717 |
+| DCD-4 hand-crafted physics | 0.552 | 0.497 [0.43, 0.57] | **0.258** (SD2, below chance) |
+| 2-D spectrum | 0.795 | 0.523 [0.46, 0.59] (chance) | 0.462 |
+| ResNet18 (trained CNN) | 0.949 | 0.790 [0.74, 0.83] | 0.503 (SD2, chance) |
+| One-class CLIP (real-manifold) | — | 0.702 [0.63, 0.78] | **0.611** (no collapse) |
+| Frozen-CLIP probe (Ojha 2023) | 0.995 | **0.917 [0.89, 0.94]** | 0.717 |
 
 **Findings:** (1) in-distribution accuracy does *not* predict cross-generator accuracy — a
-spectral detector at 0.918 in-distribution scores 0.523 on unseen generators; (2) a trained
-CNN goes *below chance* (0.316) on an unseen generator (confident fingerprint inversion);
-(3) only frozen foundation features generalize (0.917); (4) a one-class real-manifold model
-cannot sign-invert and so guarantees a floor (worst 0.611). We also document an AUC-orientation
-bug that returns 1−AUC and silently inverts results.
+spectral detector at 0.795 in-distribution is at chance (0.523, CI includes 0.5) on unseen
+generators; (2) cross-generator failure can be *below chance* — a hand-crafted physics detector
+scores 0.258 (CI under 0.5) on Stable Diffusion 2, confident fingerprint inversion; (3) only
+frozen foundation features generalize (0.917); (4) a one-class real-manifold model cannot
+sign-invert and so guarantees a floor (worst 0.611). We also document an AUC-orientation bug
+that returns 1−AUC and silently inverts results.
 
 We do **not** claim a new state-of-the-art detector. This is the measurement any such claim
 must survive. See [paper/REAL_DATA_FINDINGS.md](paper/REAL_DATA_FINDINGS.md) for the full audit
