@@ -12,7 +12,7 @@ Detectors of AI-generated images report near-perfect accuracy, yet they are trai
 
 ## 1. Introduction
 
-A deepfake detector is easy to build and easy to fool. Train a convolutional network on real photographs and images from a handful of generators, and it will separate them with near-perfect accuracy. Deploy it against next month's generator and accuracy falls to a coin flip. This pattern is well known [1, 8, 22], but it is usually demonstrated on older GANs. The generative landscape has changed: latent diffusion [15], SDXL [17], SD3 [18], FLUX, DALL·E 3, Midjourney, and Imagen 3 produce images whose artifacts differ from the StyleGAN-era fingerprints most detectors were studied on.
+A deepfake detector is easy to build and easy to fool. Train a convolutional network on real photographs and images from a handful of generators, and it will separate them with near-perfect accuracy. Deploy it against next month's generator and accuracy falls to a coin flip. This pattern is well known [1, 8, 22], but it is usually demonstrated on older GANs. The generative landscape has changed: denoising diffusion [14] now underlies latent diffusion [15], SDXL [17], SD3 [16], FLUX, DALL·E 2 and 3 [18], Midjourney, and Imagen 3, which produce images whose artifacts differ from the StyleGAN-era fingerprints most detectors were studied on.
 
 We run the experiment that matters for deployment. We hold out entire generators, train on the rest, and measure how far performance falls. The answer is sobering and specific.
 
@@ -33,15 +33,15 @@ We explicitly do **not** claim a new best detector. The frozen-CLIP probe we use
 
 ## 2. Related Work
 
-**Artifact and frequency detection.** Wang et al. [1] showed CNN-generated images are separable with enough augmentation. Frank et al. [10] and Durall et al. tied detectability to up-sampling signatures in the frequency spectrum. Gragnaniello et al. [8] already warned these cues degrade across generator families. Our 2-D spectral baseline is in this tradition and reproduces both its in-distribution strength and its cross-generator fragility on modern generators.
+**Artifact and frequency detection.** Wang et al. [1] showed CNN-generated images are separable with enough augmentation. Frank et al. [10] and Durall et al. [12] tied detectability to up-sampling signatures in the frequency spectrum, and Chandrasegaran et al. [23] revisited these Fourier-spectrum discrepancies; the complementary noise-residual stream traces back to manipulation-detection work [13]. Gragnaniello et al. [8] already warned these cues degrade across generator families. Our 2-D spectral baseline is in this tradition and reproduces both its in-distribution strength and its cross-generator fragility on modern generators.
 
-**Foundation-feature detection.** Ojha et al. [3] found that frozen CLIP [11] features, with a simple probe, generalize across generators far better than trained detectors. DINOv2 [self-supervised features] [19] have since been used similarly. Our study uses the frozen-CLIP probe as the strong baseline and confirms its advantage holds on FLUX/SD3-era images.
+**Foundation-feature detection.** Ojha et al. [3] found that frozen CLIP [11] features, with a simple probe, generalize across generators far better than trained detectors. Cozzolino et al. [20] pushed CLIP-based detection further on out-of-distribution generators and laundered images, and self-supervised DINOv2 features [19] have been used similarly. Porcile et al. [24] showed that restricting to faces yields detectors that transfer across GAN and diffusion engines. Verdoliva [7] surveys this line. Our study uses the frozen-CLIP probe as the strong baseline and confirms its advantage holds on FLUX/SD3-era images.
 
 **Reconstruction-based detection.** DIRE [4] scores images by diffusion reconstruction error. These methods are powerful but tie the detector to a specific inverting model, which is itself a cross-generator liability; we do not evaluate DIRE here and note it as future work.
 
-**Benchmarks.** GenImage [5] and Synthbuster [9] established multi-generator evaluation. We build on synthbuster-plus, which labels both real/fake and the generating model, enabling clean leave-generators-out splits, and we restrict to a balanced, modern-generator subset for controlled comparison.
+**Benchmarks.** Early face-manipulation benchmarks such as FaceForensics++ [2] gave way to multi-generator image benchmarks; GenImage [5] and Synthbuster [9] established cross-generator evaluation at scale. We build on synthbuster-plus, which labels both real/fake and the generating model, enabling clean leave-generators-out splits, and we restrict to a balanced, modern-generator subset for controlled comparison.
 
-**Generalization studies.** Corvi et al. and others have documented diffusion-model detection difficulty. Our contribution is a controlled, five-family, leak-free comparison on recent generators with corrected metrics, plus the one-class floor argument.
+**Generalization studies.** Corvi et al. [21] and others have documented the difficulty of detecting diffusion-model images. Our contribution is a controlled, five-family, leak-free comparison on recent generators with corrected metrics, plus the one-class floor argument.
 
 ## 3. Benchmark and Protocol
 
@@ -59,13 +59,13 @@ We compare five families, all on the identical protocol and split.
 2. **2-D reduced spectrum.** The central 64×64 of the log-magnitude FFT, standardized; histogram gradient-boosting classifier. A modern stand-in for spectral-fingerprint detection.
 3. **ResNet18 (trained CNN).** ImageNet-pretrained ResNet18, fine-tuned end-to-end on seen generators.
 4. **Frozen-CLIP probe.** A logistic probe on frozen CLIP ViT-L/14 image embeddings (the Ojha-style baseline).
-5. **One-class CLIP (real-manifold).** A Ledoit-Wolf-regularized Mahalanobis model of the real-image distribution in frozen CLIP space, scoring images by off-manifold distance. It never sees a fake during fitting; every generator is unseen by construction.
+5. **One-class CLIP (real-manifold).** A Ledoit-Wolf-regularized [25] Mahalanobis model of the real-image distribution in frozen CLIP space, scoring images by off-manifold distance. It never sees a fake during fitting; every generator is unseen by construction. For a fair comparison we average it over the same 10 unseen generators as the discriminative detectors (its score over all 14 generators is statistically identical, 0.704).
 
 ## 5. Results
 
 **The headline (Table 1).** In-distribution scores do not predict cross-generator scores. The 2-D spectral detector is the clearest case: 0.918 in-distribution, 0.523 on unseen generators — it has learned the seen generators' spectra and nothing transferable. The trained CNN degrades from 0.932 to 0.715 and produces below-chance AUC on Stable Diffusion 2 (0.316) and weak AUC on SDXL (0.610) and DALL·E 2 (0.689). Hand-crafted physics features fail even in-distribution (0.556) and sit at chance out-of-distribution (0.497).
 
-Only frozen foundation features hold up: the CLIP probe reaches 0.917 mean unseen AUC, and its worst generator is 0.717. The one-class CLIP model is weaker on average (0.704) but never collapses — its worst generator is 0.611, and where the CNN inverts on SD2 (0.316) the one-class model scores 0.730.
+Only frozen foundation features hold up: the CLIP probe reaches 0.917 mean unseen AUC, and its worst generator is 0.717. The one-class CLIP model is weaker on average (0.702) but never collapses — its worst generator is 0.611, and where the CNN inverts on SD2 (0.316) the one-class model scores 0.730.
 
 **Table 1. Cross-generator detection on 14 modern generators (leave-generators-out; train on FLUX.1-dev/schnell + SD3-medium). AUC via sklearn.**
 
@@ -74,7 +74,7 @@ Only frozen foundation features hold up: the CLIP probe reaches 0.917 mean unsee
 | DCD-4 physics features | 0.556 | 0.497 | 0.258 | yes |
 | 2-D reduced spectrum | 0.918 | 0.523 | 0.462 | no |
 | ResNet18 (trained CNN) | 0.932 | 0.715 | 0.316 (SD2) | **yes** |
-| One-class CLIP (real-manifold) | — | 0.704 | **0.611** | **no** |
+| One-class CLIP (real-manifold) | — | 0.702 | **0.611** | **no** |
 | Frozen-CLIP probe [3] | 0.998 | **0.917** | 0.717 | no |
 
 **Per-generator breakdown (Table 2).** The CLIP probe's difficulty concentrates on DALL·E 2 (0.717) and SD2 (0.769); it is near-perfect on DALL·E 3 (1.000), Imagen 3 (0.976), and Midjourney v5 (0.968). The CNN's failures are not the same generators — it collapses on SD2 and SDXL — confirming that which generator breaks a detector depends on the detector, and cannot be predicted from in-distribution behavior.
@@ -90,7 +90,7 @@ Only frozen foundation features hold up: the CLIP probe reaches 0.917 mean unsee
 | dalle3 | 0.917 | 1.000 | 0.863 |
 | midjourney-v5 | 0.814 | 0.968 | 0.702 |
 
-**Robustness probe.** On an in-distribution face benchmark (real vs. AI faces, 10k train / 3k test), the fine-tuned ResNet18 reaches 0.960 AUC and degrades gracefully under post-processing: JPEG q25 0.945, 0.5× resize 0.913, Gaussian blur 0.892. Robustness to common operations is therefore *not* the primary failure mode; cross-generator transfer is.
+**Robustness probe.** On an in-distribution face benchmark (real vs. AI faces, 10k train / 3k test), the fine-tuned ResNet18 reaches 0.960 AUC and degrades gracefully under benign post-processing: JPEG q25 0.945, 0.5× resize 0.913, Gaussian blur 0.892. Robustness to common operations is therefore *not* the primary failure mode; cross-generator transfer is. Deliberate adversarial post-processing is a separate, known fragility [6] that we do not study here.
 
 ## 6. Analysis
 
@@ -98,7 +98,7 @@ Only frozen foundation features hold up: the CLIP probe reaches 0.917 mean unsee
 
 **Why frozen features transfer.** CLIP features are optimized on hundreds of millions of real image–text pairs with no fake-detection objective. The geometry of "real photographs" they encode is generator-agnostic; distance from that geometry is a property of synthetic images regardless of which model produced them. Fine-tuning destroys this by carving the space around specific training fakes.
 
-**The one-class floor.** A one-class model scores only "how unlike real is this?" It assigns no learned meaning to any particular fake fingerprint, so it cannot invert: the worst an unseen fake can do is resemble real images and regress the AUC toward 0.5. This is the structural reason the one-class CLIP model never drops below 0.611, while the discriminative CNN reaches 0.316. The price is lower mean AUC (0.704 vs. 0.917). A detector that must never be confidently wrong on an unseen generator — a reasonable deployment requirement — should retain a one-class component.
+**The one-class floor.** A one-class model scores only "how unlike real is this?" It assigns no learned meaning to any particular fake fingerprint, so it cannot invert: the worst an unseen fake can do is resemble real images and regress the AUC toward 0.5. This is the structural reason the one-class CLIP model never drops below 0.611, while the discriminative CNN reaches 0.316. The price is lower mean AUC (0.702 vs. 0.917). A detector that must never be confidently wrong on an unseen generator — a reasonable deployment requirement — should retain a one-class component.
 
 **The evaluation pitfall.** The rank-sum AUC bug and the tie artifact both produced plausible-looking numbers (a "below-chance" detector; a "0.955" feature) that were measurement errors. In a cross-generator setting, where genuine below-chance results occur, such bugs are uniquely dangerous because they are indistinguishable from findings without an orientation check. We recommend always validating an AUC implementation on a perfect-separation case.
 
@@ -156,7 +156,7 @@ In-distribution accuracy is the wrong number to report for an AI-image detector.
 
 [22] Z. Yan, Y. Zhang, X. Yuan, S. Lyu, B. Wu. "DeepFakeBench: A comprehensive benchmark of deepfake detection." NeurIPS Datasets and Benchmarks 2023. arXiv:2307.01426.
 
-[23] P. Chandrasegaran, N.-T. Tran, N.-M. Cheung. "A closer look at Fourier spectrum discrepancies for CNN-generated images detection." CVPR 2021.
+[23] K. Chandrasegaran, N.-T. Tran, N.-M. Cheung. "A closer look at Fourier spectrum discrepancies for CNN-generated images detection." CVPR 2021. arXiv:2103.17195.
 
 [24] G. J. A. Porcile, J. Gindi, S. Mundra, J. R. Verbus, H. Farid. "Finding AI-generated faces in the wild." CVPRW 2024. arXiv:2311.08577.
 
