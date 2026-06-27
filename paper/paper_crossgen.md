@@ -12,7 +12,7 @@ Detectors of AI-generated images report near-perfect accuracy, yet they are trai
 
 ## 1. Introduction
 
-A deepfake detector is easy to build and easy to fool. Train a convolutional network on real photographs and images from a handful of generators, and it will separate them with near-perfect accuracy. Deploy it against next month's generator and accuracy falls toward a coin flip. This pattern is well known [1, 8, 22], but it is usually demonstrated on older GANs. The generative landscape has changed: denoising diffusion [14] now underlies latent diffusion [15], SDXL [17], SD3 [16], FLUX, DALL·E 2 and 3 [18], Midjourney, and Imagen 3, which produce images whose artifacts differ from the StyleGAN-era fingerprints most detectors were studied on.
+A deepfake detector is easy to build and easy to fool. Train a convolutional network on real photographs and images from a handful of generators, and it will separate them with near-perfect accuracy. Deploy it against next month's generator and accuracy falls toward a coin flip. This pattern is well known [1, 2, 3], but it is usually demonstrated on older GANs. The generative landscape has changed: denoising diffusion [4] now underlies latent diffusion [5], SDXL [6], SD3 [7], FLUX, DALL·E 2 and 3 [8], Midjourney, and Imagen 3, which produce images whose artifacts differ from the StyleGAN-era fingerprints most detectors were studied on.
 
 We run the experiment that matters for deployment. We hold out entire generators, train on the rest, and measure how far performance falls — on one shared split, with bootstrap confidence intervals, so the gaps can be told apart from sampling noise.
 
@@ -20,7 +20,7 @@ A detector's in-distribution score says little about its cross-generator score. 
 
 Cross-generator failure is sometimes worse than chance. A hand-crafted physics detector scores 0.258 on Stable Diffusion 2 (CI [0.20, 0.33], entirely below 0.5): it is not uninformative, it is *confidently wrong*, labeling fakes as real. Below-chance AUC is the signature of fingerprint inversion — an unseen generator whose artifacts lie opposite the learned direction pushes the score past the real class. We observe this robustly for the hand-crafted detector; the trained CNN is less prone to it but still reaches chance on its worst unseen generator, and its cross-generator mean is unstable across training splits (we measured 0.715 and 0.790 on two splits).
 
-We then ask what, if anything, generalizes. Consistent with Ojha et al. [3], frozen features from a vision-language model trained only on real-world image–text pairs transfer: a linear probe on frozen CLIP features holds 0.917 mean AUC (CI [0.89, 0.94]) on unseen generators. We add one structural observation. A detector that models only the distribution of real images — a one-class model — cannot sign-invert: an unseen fake either looks like a real image (and evades, regressing toward chance) or does not (and is caught), but it can never push the score *below* chance the way a discriminative fingerprint can. Empirically the one-class CLIP model never drops below 0.611 on any of the 14 generators, while the hand-crafted detector reaches 0.258.
+We then ask what, if anything, generalizes. Consistent with Ojha et al. [9], frozen features from a vision-language model trained only on real-world image–text pairs transfer: a linear probe on frozen CLIP features holds 0.917 mean AUC (CI [0.89, 0.94]) on unseen generators. We add one structural observation. A detector that models only the distribution of real images — a one-class model — cannot sign-invert: an unseen fake either looks like a real image (and evades, regressing toward chance) or does not (and is caught), but it can never push the score *below* chance the way a discriminative fingerprint can. Empirically the one-class CLIP model never drops below 0.611 on any of the 14 generators, while the hand-crafted detector reaches 0.258.
 
 Finally, we surface a methodological hazard that nearly corrupted this study. A widely-copied "AUC without sklearn" implementation sorts scores in descending order and applies an ascending-rank formula, returning 1−AUC. A perfect detector reads 0.0. Mixed with a sign convention, this silently inverts conclusions — uniquely dangerous in a cross-generator setting, where genuine below-chance results occur and are indistinguishable from the bug without an orientation check.
 
@@ -38,15 +38,15 @@ We explicitly do **not** claim a new best detector. The frozen-CLIP probe we use
 
 ## 2. Related Work
 
-**Artifact and frequency detection.** Wang et al. [1] showed CNN-generated images are separable with enough augmentation. Frank et al. [10] and Durall et al. [12] tied detectability to up-sampling signatures in the frequency spectrum, and Chandrasegaran et al. [23] revisited these Fourier-spectrum discrepancies; the complementary noise-residual stream traces back to manipulation-detection work [13]. Gragnaniello et al. [8] already warned these cues degrade across generator families. Our 2-D spectral baseline is in this tradition and reproduces both its in-distribution strength and its cross-generator collapse to chance on modern generators.
+**Artifact and frequency detection.** Wang et al. [1] showed CNN-generated images are separable with enough augmentation. Frank et al. [10] and Durall et al. [11] tied detectability to up-sampling signatures in the frequency spectrum, and Chandrasegaran et al. [12] revisited these Fourier-spectrum discrepancies; the complementary noise-residual stream traces back to manipulation-detection work [13]. Gragnaniello et al. [2] already warned these cues degrade across generator families. Our 2-D spectral baseline is in this tradition and reproduces both its in-distribution strength and its cross-generator collapse to chance on modern generators.
 
-**Foundation-feature detection.** Ojha et al. [3] found that frozen CLIP [11] features, with a simple probe, generalize across generators far better than trained detectors. Cozzolino et al. [20] pushed CLIP-based detection further on out-of-distribution generators and laundered images, and self-supervised DINOv2 features [19] have been used similarly. Porcile et al. [24] showed that restricting to faces yields detectors that transfer across GAN and diffusion engines. Verdoliva [7] surveys this line. Our study uses the frozen-CLIP probe as the strong baseline and confirms its advantage holds, with confidence intervals, on FLUX/SD3-era images.
+**Foundation-feature detection.** Ojha et al. [9] found that frozen CLIP [14] features, with a simple probe, generalize across generators far better than trained detectors. Cozzolino et al. [15] pushed CLIP-based detection further on out-of-distribution generators and laundered images, and self-supervised DINOv2 features [16] have been used similarly. Porcile et al. [17] showed that restricting to faces yields detectors that transfer across GAN and diffusion engines. Verdoliva [18] surveys this line. Our study uses the frozen-CLIP probe as the strong baseline and confirms its advantage holds, with confidence intervals, on FLUX/SD3-era images.
 
-**Reconstruction-based detection.** DIRE [4] scores images by diffusion reconstruction error. These methods are powerful but tie the detector to a specific inverting model, which is itself a cross-generator liability; we do not evaluate DIRE here and note it as future work.
+**Reconstruction-based detection.** DIRE [19] scores images by diffusion reconstruction error. These methods are powerful but tie the detector to a specific inverting model, which is itself a cross-generator liability; we do not evaluate DIRE here and note it as future work.
 
-**Benchmarks.** Early face-manipulation benchmarks such as FaceForensics++ [2] gave way to multi-generator image benchmarks; GenImage [5] and Synthbuster [9] established cross-generator evaluation at scale. We build on synthbuster-plus, which labels both real/fake and the generating model, enabling clean leave-generators-out splits, and we restrict to a balanced, modern-generator subset for controlled comparison.
+**Benchmarks.** Early face-manipulation benchmarks such as FaceForensics++ [20] gave way to multi-generator image benchmarks; GenImage [21] and Synthbuster [22] established cross-generator evaluation at scale. We build on synthbuster-plus, which labels both real/fake and the generating model, enabling clean leave-generators-out splits, and we restrict to a balanced, modern-generator subset for controlled comparison.
 
-**Generalization studies.** Corvi et al. [21] and others have documented the difficulty of detecting diffusion-model images. Our contribution is a controlled, five-family, single-split, leak-free comparison on recent generators with corrected metrics and bootstrap CIs, plus the one-class floor argument.
+**Generalization studies.** Corvi et al. [23] and others have documented the difficulty of detecting diffusion-model images. Our contribution is a controlled, five-family, single-split, leak-free comparison on recent generators with corrected metrics and bootstrap CIs, plus the one-class floor argument.
 
 ## 3. Benchmark and Protocol
 
@@ -64,7 +64,7 @@ We compare five families, all on the identical protocol and split.
 2. **2-D reduced spectrum.** The central 64×64 of the log-magnitude FFT, standardized; histogram gradient-boosting classifier. A modern stand-in for spectral-fingerprint detection.
 3. **ResNet18 (trained CNN).** ImageNet-pretrained ResNet18, fine-tuned end-to-end on seen generators.
 4. **Frozen-CLIP probe.** A logistic probe on frozen CLIP ViT-L/14 image embeddings (the Ojha-style baseline).
-5. **One-class CLIP (real-manifold).** A Ledoit-Wolf-regularized [25] Mahalanobis model of the real-image distribution in frozen CLIP space, scoring images by off-manifold distance. It never sees a fake during fitting; every generator is unseen by construction. For a fair comparison we average it over the same 10 unseen generators as the discriminative detectors.
+5. **One-class CLIP (real-manifold).** A Ledoit-Wolf-regularized [24] Mahalanobis model of the real-image distribution in frozen CLIP space, scoring images by off-manifold distance. It never sees a fake during fitting; every generator is unseen by construction. For a fair comparison we average it over the same 10 unseen generators as the discriminative detectors.
 6. **Reconstruction (VAE).** A training-free AEROBLADE/DIRE-style detector: each image is passed through a frozen Stable-Diffusion VAE (sd-vae-ft-mse) and scored by its reconstruction error, on the premise that latent-diffusion images reconstruct with lower error than real photos.
 
 ## 5. Results
@@ -82,7 +82,7 @@ Only frozen foundation features hold up: the CLIP probe reaches 0.917 (CI [0.89,
 | ResNet18 (trained CNN) | 0.949 | 0.790 [0.74, 0.83] | 0.503 (SD2) |
 | One-class CLIP (real-manifold) | — | 0.702 [0.63, 0.78] | **0.611** |
 | Reconstruction (VAE, AEROBLADE-style) | — | 0.504 | 0.267 |
-| Frozen-CLIP probe [3] | 0.995 | **0.917 [0.89, 0.94]** | 0.717 |
+| Frozen-CLIP probe [9] | 0.995 | **0.917 [0.89, 0.94]** | 0.717 |
 
 **Per-generator breakdown (Table 2).** The CLIP probe's difficulty concentrates on DALL·E 2 (0.717) and SD2 (0.769); it is near-perfect on DALL·E 3 (1.000), Imagen 3 (0.976), and Midjourney v5 (0.968). The CNN's worst case is a different generator (SD2 at chance), and the hand-crafted detector's worst case is below chance on SD2 — which generator breaks a detector depends on the detector, and cannot be read off its in-distribution behavior.
 
@@ -136,7 +136,7 @@ Only frozen foundation features hold up: the CLIP probe reaches 0.917 (CI [0.89,
 
 **Real-source sensitivity.** Cross-generator robustness does not imply robustness to a new *real* distribution. The CLIP probe wrongly flags 5% of held-out RAISE reals as fake (by design) but **48.8%** of real photographs from a different source (faces, a different content domain) — almost a coin flip. A detector that generalizes across generators can still collapse when the real images shift. The one-class Mahalanobis model is, in addition, poorly threshold-calibrated at the 200-image scale (its off-manifold distances do not transfer from the fitting reals to held-out reals), which is a concrete argument for a larger and broader real set.
 
-**Robustness probe.** On a separate in-distribution face benchmark (real vs. AI faces, 10k train / 3k test), the fine-tuned ResNet18 reaches 0.960 AUC and degrades gracefully under benign post-processing: JPEG q25 0.945, 0.5× resize 0.913, Gaussian blur 0.892. Robustness to common operations is therefore *not* the primary failure mode; cross-generator transfer is. Deliberate adversarial post-processing is a separate, known fragility [6] that we do not study here.
+**Robustness probe.** On a separate in-distribution face benchmark (real vs. AI faces, 10k train / 3k test), the fine-tuned ResNet18 reaches 0.960 AUC and degrades gracefully under benign post-processing: JPEG q25 0.945, 0.5× resize 0.913, Gaussian blur 0.892. Robustness to common operations is therefore *not* the primary failure mode; cross-generator transfer is. Deliberate adversarial post-processing is a separate, known fragility [25] that we do not study here.
 
 ## 6. Analysis
 
@@ -160,50 +160,50 @@ In-distribution accuracy is the wrong number to report for an AI-image detector.
 
 [1] S.-Y. Wang, O. Wang, R. Zhang, A. Owens, A. A. Efros. "CNN-generated images are surprisingly easy to spot... for now." CVPR 2020.
 
-[2] A. Rössler, D. Cozzolino, L. Verdoliva, C. Riess, J. Thies, M. Nießner. "FaceForensics++: Learning to detect manipulated facial images." ICCV 2019.
+[2] D. Gragnaniello, D. Cozzolino, F. Marra, G. Poggi, L. Verdoliva. "Are GAN generated images easy to detect? A critical analysis of the state-of-the-art." ICME 2021.
 
-[3] U. Ojha, Y. Li, Y. J. Lee. "Towards universal fake image detectors that generalize across generative models." CVPR 2023.
+[3] Z. Yan, Y. Zhang, X. Yuan, S. Lyu, B. Wu. "DeepFakeBench: A comprehensive benchmark of deepfake detection." NeurIPS Datasets and Benchmarks 2023. arXiv:2307.01426.
 
-[4] Z. Wang, J. Bao, W. Zhou, W. Wang, H. Hu, H. Chen, H. Li. "DIRE for diffusion-generated image detection." ICCV 2023. arXiv:2303.09295.
+[4] J. Ho, A. Jain, P. Abbeel. "Denoising diffusion probabilistic models." NeurIPS 2020. arXiv:2006.11239.
 
-[5] M. Zhu, H. Chen, Q. Yan, et al. "GenImage: A million-scale benchmark for detecting AI-generated image." NeurIPS Datasets and Benchmarks 2023. arXiv:2306.08571.
+[5] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, B. Ommer. "High-resolution image synthesis with latent diffusion models." CVPR 2022.
 
-[6] N. Carlini, H. Farid. "Evading deepfake-image detectors with white- and black-box attacks." CVPRW 2020. arXiv:2004.00622.
+[6] D. Podell, Z. English, K. Lacey, A. Blattmann, et al. "SDXL: Improving latent diffusion models for high-resolution image synthesis." ICLR 2024. arXiv:2307.01952.
 
-[7] L. Verdoliva. "Media forensics and DeepFakes: an overview." IEEE Journal of Selected Topics in Signal Processing 14(5), 2020.
+[7] P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, et al. "Scaling rectified flow transformers for high-resolution image synthesis." ICML 2024 (Stable Diffusion 3). arXiv:2403.03206.
 
-[8] D. Gragnaniello, D. Cozzolino, F. Marra, G. Poggi, L. Verdoliva. "Are GAN generated images easy to detect? A critical analysis of the state-of-the-art." ICME 2021.
+[8] A. Ramesh, P. Dhariwal, A. Nichol, C. Chu, M. Chen. "Hierarchical text-conditional image generation with CLIP latents." arXiv:2204.06125, 2022 (DALL·E 2).
 
-[9] Q. Bammey. "Synthbuster: Towards detection of diffusion model generated images." IEEE Open Journal of Signal Processing, 2024.
+[9] U. Ojha, Y. Li, Y. J. Lee. "Towards universal fake image detectors that generalize across generative models." CVPR 2023.
 
 [10] J. Frank, T. Eisenhofer, L. Schönherr, A. Fischer, D. Kolossa, T. Holz. "Leveraging frequency analysis for deep fake image recognition." ICML 2020. arXiv:2003.08685.
 
-[11] A. Radford, J. W. Kim, C. Hallacy, et al. "Learning transferable visual models from natural language supervision." ICML 2021. arXiv:2103.00020.
+[11] R. Durall, M. Keuper, J. Keuper. "Watch your up-convolution: CNN based generative deep neural networks are failing to reproduce spectral distributions." CVPR 2020. arXiv:2003.01826.
 
-[12] R. Durall, M. Keuper, J. Keuper. "Watch your up-convolution: CNN based generative deep neural networks are failing to reproduce spectral distributions." CVPR 2020. arXiv:2003.01826.
+[12] K. Chandrasegaran, N.-T. Tran, N.-M. Cheung. "A closer look at Fourier spectrum discrepancies for CNN-generated images detection." CVPR 2021. arXiv:2103.17195.
 
 [13] P. Zhou, X. Han, V. I. Morariu, L. S. Davis. "Learning rich features for image manipulation detection." CVPR 2018.
 
-[14] J. Ho, A. Jain, P. Abbeel. "Denoising diffusion probabilistic models." NeurIPS 2020. arXiv:2006.11239.
+[14] A. Radford, J. W. Kim, C. Hallacy, et al. "Learning transferable visual models from natural language supervision." ICML 2021. arXiv:2103.00020.
 
-[15] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, B. Ommer. "High-resolution image synthesis with latent diffusion models." CVPR 2022.
+[15] D. Cozzolino, G. Poggi, R. Corvi, M. Nießner, L. Verdoliva. "Raising the bar of AI-generated image detection with CLIP." CVPRW 2024. arXiv:2312.00195.
 
-[16] P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, et al. "Scaling rectified flow transformers for high-resolution image synthesis." ICML 2024 (Stable Diffusion 3). arXiv:2403.03206.
+[16] M. Oquab, T. Darcet, T. Moutakanni, et al. "DINOv2: Learning robust visual features without supervision." TMLR 2024. arXiv:2304.07193.
 
-[17] D. Podell, Z. English, K. Lacey, A. Blattmann, et al. "SDXL: Improving latent diffusion models for high-resolution image synthesis." ICLR 2024. arXiv:2307.01952.
+[17] G. J. A. Porcile, J. Gindi, S. Mundra, J. R. Verbus, H. Farid. "Finding AI-generated faces in the wild." CVPRW 2024. arXiv:2311.08577.
 
-[18] A. Ramesh, P. Dhariwal, A. Nichol, C. Chu, M. Chen. "Hierarchical text-conditional image generation with CLIP latents." arXiv:2204.06125, 2022 (DALL·E 2).
+[18] L. Verdoliva. "Media forensics and DeepFakes: an overview." IEEE Journal of Selected Topics in Signal Processing 14(5), 2020.
 
-[19] M. Oquab, T. Darcet, T. Moutakanni, et al. "DINOv2: Learning robust visual features without supervision." TMLR 2024. arXiv:2304.07193.
+[19] Z. Wang, J. Bao, W. Zhou, W. Wang, H. Hu, H. Chen, H. Li. "DIRE for diffusion-generated image detection." ICCV 2023. arXiv:2303.09295.
 
-[20] D. Cozzolino, G. Poggi, R. Corvi, M. Nießner, L. Verdoliva. "Raising the bar of AI-generated image detection with CLIP." CVPRW 2024. arXiv:2312.00195.
+[20] A. Rössler, D. Cozzolino, L. Verdoliva, C. Riess, J. Thies, M. Nießner. "FaceForensics++: Learning to detect manipulated facial images." ICCV 2019.
 
-[21] R. Corvi, D. Cozzolino, G. Zingarini, G. Poggi, K. Nagano, L. Verdoliva. "On the detection of synthetic images generated by diffusion models." ICASSP 2023. arXiv:2211.00680.
+[21] M. Zhu, H. Chen, Q. Yan, et al. "GenImage: A million-scale benchmark for detecting AI-generated image." NeurIPS Datasets and Benchmarks 2023. arXiv:2306.08571.
 
-[22] Z. Yan, Y. Zhang, X. Yuan, S. Lyu, B. Wu. "DeepFakeBench: A comprehensive benchmark of deepfake detection." NeurIPS Datasets and Benchmarks 2023. arXiv:2307.01426.
+[22] Q. Bammey. "Synthbuster: Towards detection of diffusion model generated images." IEEE Open Journal of Signal Processing, 2024.
 
-[23] K. Chandrasegaran, N.-T. Tran, N.-M. Cheung. "A closer look at Fourier spectrum discrepancies for CNN-generated images detection." CVPR 2021. arXiv:2103.17195.
+[23] R. Corvi, D. Cozzolino, G. Zingarini, G. Poggi, K. Nagano, L. Verdoliva. "On the detection of synthetic images generated by diffusion models." ICASSP 2023. arXiv:2211.00680.
 
-[24] G. J. A. Porcile, J. Gindi, S. Mundra, J. R. Verbus, H. Farid. "Finding AI-generated faces in the wild." CVPRW 2024. arXiv:2311.08577.
+[24] O. Ledoit, M. Wolf. "A well-conditioned estimator for large-dimensional covariance matrices." Journal of Multivariate Analysis 88(2), 2004.
 
-[25] O. Ledoit, M. Wolf. "A well-conditioned estimator for large-dimensional covariance matrices." Journal of Multivariate Analysis 88(2), 2004.
+[25] N. Carlini, H. Farid. "Evading deepfake-image detectors with white- and black-box attacks." CVPRW 2020. arXiv:2004.00622.

@@ -90,7 +90,7 @@ def build():
                 if not re.match(r"^[-:\s|]+$", lines[i].strip().strip("|")):
                     block.append(cells)
                 i += 1
-            story.append(Spacer(1,3)); story.append(table_flow(block))
+            story.append(Spacer(1,3)); story.append(table_flow(block)); story.append(Spacer(1,11))
             tbl_count += 1
             if tbl_count == 1: story += [Spacer(1,6), fig_flow("fig_cg1_collapse.png"),
                 Paragraph("Figure 1. In-distribution vs. mean unseen-generator AUC (error bars: 95% bootstrap CI). The 2-D spectrum detector falls from 0.795 to 0.523 — its CI includes chance; the CNN falls from 0.949 to 0.790; only the frozen-CLIP probe holds (0.917).", sCap)]
