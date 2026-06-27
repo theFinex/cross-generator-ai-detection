@@ -1,0 +1,16 @@
+{
+  "method": "CLIP ViT-L/14@336 on original-resolution images",
+  "baseline_clip224_256px": {
+    "3seen": 0.917,
+    "loo": 0.961
+  },
+  "3seen": {
+    "mean": 0.9165,
+    "ci": [
+      0.8515,
+      0.9658
+    ],
+    "worst": 0.6997
+  },
+  "loo_mean": 0.967
+}

@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "3seen": 0.917,
+    "loo": 0.961
+  },
+  "variants": {
+    "center336": {
+      "3seen": 0.9138,
+      "loo": 0.9605
+    },
+    "5crop-pool": {
+      "3seen": 0.9491,
+      "loo": 0.9718
+    },
+    "residual": {
+      "3seen": 0.7933,
+      "loo": 0.8622
+    },
+    "center+pool ens": {
+      "3seen": 0.9383,
+      "loo": 0.9706
+    },
+    "center+residual ens": {
+      "3seen": 0.888,
+      "loo": 0.9427
+    },
+    "all3 ens": {
+      "3seen": 0.9171,
+      "loo": 0.9629
+    }
+  }
+}

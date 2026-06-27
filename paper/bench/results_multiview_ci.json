@@ -1,0 +1,134 @@
+{
+  "3seen": {
+    "center_mean": 0.9138,
+    "center_ci": [
+      0.9025,
+      0.9252
+    ],
+    "pool_mean": 0.9491,
+    "pool_ci": [
+      0.9411,
+      0.9568
+    ],
+    "improvement_mean": 0.0352,
+    "improvement_ci": [
+      0.028,
+      0.0424
+    ],
+    "significant": true,
+    "per_gen": {
+      "dalle2": {
+        "center": 0.656,
+        "pool": 0.714
+      },
+      "dalle3": {
+        "center": 0.999,
+        "pool": 1.0
+      },
+      "firefly": {
+        "center": 0.889,
+        "pool": 0.94
+      },
+      "glide": {
+        "center": 0.94,
+        "pool": 0.987
+      },
+      "imagen3": {
+        "center": 0.967,
+        "pool": 0.99
+      },
+      "midjourney-v5": {
+        "center": 0.955,
+        "pool": 0.977
+      },
+      "stable-diffusion-1-3": {
+        "center": 0.957,
+        "pool": 0.987
+      },
+      "stable-diffusion-1-4": {
+        "center": 0.968,
+        "pool": 0.99
+      },
+      "stable-diffusion-2": {
+        "center": 0.875,
+        "pool": 0.924
+      },
+      "stable-diffusion-xl": {
+        "center": 0.932,
+        "pool": 0.982
+      }
+    }
+  },
+  "loo": {
+    "center_mean": 0.9605,
+    "center_ci": [
+      0.9536,
+      0.9669
+    ],
+    "pool_mean": 0.9718,
+    "pool_ci": [
+      0.966,
+      0.9772
+    ],
+    "improvement_mean": 0.0113,
+    "improvement_ci": [
+      0.007,
+      0.0158
+    ],
+    "significant": true,
+    "per_gen": {
+      "FLUX.1-dev": {
+        "center": 0.984,
+        "pool": 0.99
+      },
+      "FLUX.1-schnell": {
+        "center": 0.968,
+        "pool": 0.987
+      },
+      "SD3-medium": {
+        "center": 0.981,
+        "pool": 0.994
+      },
+      "dalle2": {
+        "center": 0.849,
+        "pool": 0.855
+      },
+      "dalle3": {
+        "center": 0.998,
+        "pool": 0.999
+      },
+      "firefly": {
+        "center": 0.928,
+        "pool": 0.959
+      },
+      "glide": {
+        "center": 0.988,
+        "pool": 0.991
+      },
+      "imagen3": {
+        "center": 0.915,
+        "pool": 0.939
+      },
+      "midjourney-v5": {
+        "center": 0.936,
+        "pool": 0.962
+      },
+      "stable-diffusion-1-3": {
+        "center": 0.99,
+        "pool": 0.992
+      },
+      "stable-diffusion-1-4": {
+        "center": 0.985,
+        "pool": 0.989
+      },
+      "stable-diffusion-2": {
+        "center": 0.982,
+        "pool": 0.983
+      },
+      "stable-diffusion-xl": {
+        "center": 0.98,
+        "pool": 0.993
+      }
+    }
+  }
+}
